@@ -1468,6 +1468,8 @@ async function startApp() {
     let rightModActiveKey = null;
 
     globeKeyManager.on("right-modifier-down", async (modifier) => {
+      // The native listener also sends canonical modifier pairs on this channel.
+      if (hotkeyManager.slotHasHotkey("meeting", modifier)) meetingHotkeyCallback();
       // Check voice agent slot for right-modifier
       if (hotkeyManager.slotHasHotkey("voiceAgent", modifier)) {
         windowManager.sendToggleVoiceAgent();

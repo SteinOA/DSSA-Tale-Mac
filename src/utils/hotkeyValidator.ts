@@ -695,17 +695,13 @@ export function validateHotkey(
   const modifierCount = parts.filter((part) => normalizeModifier(part, platform) !== null).length;
   const hasBaseKey = parts.length > modifierCount;
 
-  // Only Windows routes a modifier-only chord to a native low-level hook. macOS
-  // has no equivalent — the Globe listener reports Fn, right-side modifiers and
-  // mouse buttons, nothing else — and Electron cannot register an accelerator
-  // without a key, so the chord would be accepted here and then fail to bind.
+  // macOS reports held modifier pairs via the native flagsChanged listener.
   if (!hasBaseKey && modifierCount >= 2 && platform === "darwin") {
-    return {
-      valid: false,
-      error:
-        "Two-modifier shortcuts are not supported on macOS. Use a right-side modifier on its own (e.g. RightOption), or add a regular key.",
-      errorCode: "MODIFIER_ONLY_UNSUPPORTED",
-    };
+    const pair = parts.map((part) => normalizeModifier(part, platform));
+    if (pair.length !== 2 || new Set(pair).size !== 2 ||
+        !pair.every((key) => ["Control", "Command", "Alt", "Shift"].includes(key ?? ""))) {
+      return { valid: false, error: "Use two different modifier keys.", errorCode: "MODIFIER_ONLY_UNSUPPORTED" };
+    }
   }
 
   if (!hasBaseKey && modifierCount === 1) {

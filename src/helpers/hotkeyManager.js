@@ -526,6 +526,10 @@ class HotkeyManager extends EventEmitter {
         };
       }
 
+      if (process.platform === "darwin" && /^(Control\+(Command|Alt|Shift)|Command\+(Alt|Shift)|Alt\+Shift)$/.test(hotkey)) {
+        return { success: true, hotkey, accelerator: null };
+      }
+
       if (isRightSideModifier(hotkey)) {
         debugLogger.log(
           `[HotkeyManager] Right-side modifier "${hotkey}" set - using native listener`

@@ -41,8 +41,7 @@ test.beforeEach(() => {
 test("unregisterSlot releases every accelerator the slot registered", async () => {
   const manager = new HotkeyManager();
 
-  // Only Windows diverts modifier-only combos to the native listener, so
-  // everywhere else globalShortcut owns "Control+Alt" and must release it.
+  // Mixed native and Electron bindings must both be released.
   await manager.registerSlot("meeting", "F7,Control+Alt", noop, { atomic: true });
 
   manager.unregisterSlot("meeting");
@@ -99,4 +98,15 @@ test("unregisterSlot on an already-cleared slot is a no-op", async () => {
   manager.unregisterSlot("meeting");
 
   assert.deepEqual(unregisterCalls, []);
+});
+
+test("Mac modifier pairs bypass Electron accelerators", { skip: process.platform !== "darwin" }, async () => {
+  const manager = new HotkeyManager();
+  for (const pair of ["Control+Shift", "Control+Command"]) {
+    const result = await manager.registerSlot("dictation", pair, noop, { atomic: true });
+    assert.equal(result.success, true);
+    assert.equal(manager.slotHasHotkey("dictation", pair), true);
+    assert.equal(registered.size, 0);
+    manager.unregisterSlot("dictation");
+  }
 });

@@ -87,13 +87,14 @@ test("two-modifier combos without a base key are valid", async () => {
   assert.equal(validateHotkey("Control+Super", "linux").valid, true);
 });
 
-test("modifier-only chords are Windows/Linux only — macOS cannot register them", async () => {
+test("macOS accepts native modifier pairs and rejects ambiguous combinations", async () => {
   const { validateHotkey } = await load();
-
-  const mac = validateHotkey("Control+Alt", "darwin");
-  assert.equal(mac.valid, false);
-  assert.equal(mac.errorCode, "MODIFIER_ONLY_UNSUPPORTED");
-  // Adding a real key is what makes it registrable on macOS.
+  for (const pair of ["Control+Shift", "Control+Command", "Alt+Shift", "Control+Alt"]) {
+    assert.equal(validateHotkey(pair, "darwin").valid, true);
+  }
+  for (const invalid of ["Control+Control", "Control+Alt+Shift"]) {
+    assert.equal(validateHotkey(invalid, "darwin").valid, false);
+  }
   assert.equal(validateHotkey("Control+Alt+Space", "darwin").valid, true);
 });
 
