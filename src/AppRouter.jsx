@@ -1,3 +1,4 @@
+import { checkPasteOnStartup } from "./utils/nbPasteStartup.mjs";
 import React, { Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import App from "./App.jsx";
@@ -155,6 +156,25 @@ function MainApp() {
     // actually committed the normal app may release global hotkeys and popup
     // surfaces; fresh installs and onboarding reloads keep them suppressed.
     void window.electronAPI?.setOnboardingActive?.(!normalAppVisible);
+  }, [isControlPanel, isLoading, isWaitingForPolicyStart, needsReauth, showOnboarding]);
+
+  // Check once per control-panel session, before the first dictation.
+  // The user may dismiss setup without immediately being sent back into it.
+  const pasteChecked = React.useRef(false);
+  useEffect(() => {
+    if (!isControlPanel || isLoading || isWaitingForPolicyStart || needsReauth || pasteChecked.current) return;
+    if (showOnboarding) {
+      pasteChecked.current = true;
+      return;
+    }
+    let cancelled = false;
+    void checkPasteOnStartup(window.electronAPI, localStorage).then((needsHelp) => {
+      if (cancelled) return;
+      pasteChecked.current = true;
+      if (!needsHelp) return;
+      setShowOnboarding(true);
+    });
+    return () => { cancelled = true; };
   }, [isControlPanel, isLoading, isWaitingForPolicyStart, needsReauth, showOnboarding]);
 
   const handleOnboardingComplete = (options) => {
