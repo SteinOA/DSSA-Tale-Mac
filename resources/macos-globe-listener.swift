@@ -261,6 +261,34 @@ if let mouseEventTap {
     emitWarning("Failed to create mouse event tap")
 }
 
+// Match the order used by HotkeyInput. A short grace period leaves ordinary
+// combinations (e.g. Control+Shift+Arrow) alone. Never fire on the way up.
+var pendingPair: DispatchWorkItem?
+var heldPair: String?
+func endPair() {
+    pendingPair?.cancel()
+    pendingPair = nil
+    if let pair = heldPair { emit("RIGHT_MOD_UP:\(pair)") }
+    heldPair = nil
+}
+
+func updatePair(_ flags: NSEvent.ModifierFlags) {
+    endPair()
+    let keys: [(NSEvent.ModifierFlags, String)] = [
+        (.control, "Control"), (.command, "Command"), (.option, "Alt"), (.shift, "Shift")
+    ]
+    let names = keys.filter { flags.contains($0.0) }.map { $0.1 }
+    guard names.count == 2, lastModifierFlags.intersection(modifierMask).rawValue.nonzeroBitCount == 1,
+          !flags.contains(.function) else { return }
+    let pair = names.joined(separator: "+")
+    let task = DispatchWorkItem {
+        heldPair = pair
+        emit("RIGHT_MOD_DOWN:\(pair)")
+    }
+    pendingPair = task
+    DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(220), execute: task)
+}
+
 guard let monitor = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged, handler: { event in
     let flags = event.modifierFlags
     let containsFn = flags.contains(.function)
@@ -284,7 +312,9 @@ guard let monitor = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged, h
     }
 
     let currentModifiers = flags.intersection(modifierMask)
+    if containsFn { endPair() }
     if currentModifiers != lastModifierFlags {
+        updatePair(flags)
         let released = lastModifierFlags.subtracting(currentModifiers)
         for (flag, name) in releases {
             if released.contains(flag) {
@@ -302,6 +332,7 @@ guard let monitor = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged, h
 // Detect another key pressed while Fn is held (e.g. Fn+Arrow → Home) so the
 // JS side can cancel an in-progress bare-Fn push-to-talk instead of transcribing noise.
 let keyMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { _ in
+    endPair()
     if fnIsDown && !fnInterrupted {
         fnInterrupted = true
         emit("FN_INTERRUPTED")
