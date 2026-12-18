@@ -13,7 +13,8 @@ export default function NBOnboarding({ onComplete }: { onComplete: () => void })
   const api = (window as any).electronAPI;
   useEffect(() => {
     const check = async () => {
-      setAccessibility(Boolean(await api.checkAccessibilityTrusted()));
+      const paste = await api.nbPasteStatus().catch(() => null);
+      setAccessibility(Boolean(paste?.nativeAvailable && paste.trusted && paste.canPost));
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(() => null);
       if (stream) { stream.getTracks().forEach((t) => t.stop()); setMicrophone(true); }
     };
@@ -34,7 +35,7 @@ export default function NBOnboarding({ onComplete }: { onComplete: () => void })
     <button onClick={async () => {const ok=await api.requestMicrophoneAccess();setMicrophone(Boolean(ok));if(!ok) await api.openMicrophoneSettings();}}> {microphone ? ui("✓ Mikrofon tillatt") : ui("Gi tilgang til mikrofon")}</button>
     </section><section className="nb-setup-card"><h2>{ui('2. Innliming i andre apper')}</h2>
     <p>{ui('Åpne Systeminnstillinger → Personvern og sikkerhet → Tilgjengelighet. På nyere macOS heter valget «Enhetskontroll og datatilgang». Legg til DSSA Tale fra Programmer og slå på tilgangen. Dette lar appen lime inn teksten i tekstfeltet du bruker.')}</p>
-    {!accessibility && <p className="nb-setup-hint">{ui('Allerede slått på? Fjern den gamle DSSA Tale-oppføringen, legg til appen fra Programmer igjen og start på nytt.')}</p>}
+    {!accessibility && <p className="nb-setup-hint">{ui('Etter en oppdatering kan Mac-en kreve ny godkjenning. Slå på DSSA Tale og start appen på nytt. Hvis bryteren allerede er på, fjern bare DSSA Tale fra listen, legg den til fra Programmer og start appen på nytt.')}</p>}
     <button onClick={() => api.openAccessibilitySettings()}>{accessibility ? ui("✓ Tilgjengelighet tillatt") : ui("Åpne Tilgjengelighet")}</button>
     </section></div><footer><p>{ui('Start og stopp med ')}<kbd className="nb-shortcut">{settings.dictationKey || "⌘ ⇧ mellomrom"}</kbd>{ui('. Tekstopprydding er av som standard.')}</p>
     {error && <p role="alert">{ui(error)}</p>}
