@@ -267,13 +267,13 @@ $RECYCLE.BIN/
 *.swo
 *~
 
-# AI agent skills (keep local)
+# Local development tools
 .claude/
 .agent/
 .agents/
 .cline/
 .codebuddy/
-.codex/
+.code*/
 .commandcode/
 .continue/
 .crush/

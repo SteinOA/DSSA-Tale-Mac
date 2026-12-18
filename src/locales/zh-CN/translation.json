@@ -523,7 +523,7 @@
         },
         "ai": {
           "title": "与你的 AI 对话",
-          "description": "用语音使用 ChatGPT、Claude 等 AI 工具。"
+          "description": "在应用中听写。"
         },
         "upload": {
           "title": "转写音频文件",
@@ -3477,14 +3477,14 @@
     },
     "mcp": {
       "title": "将笔记带到你的 AI 工具中",
-      "description": "在 Claude、ChatGPT 和 Cursor 中与你的笔记一起聊天、搜索和工作。",
+      "description": "在已连接的应用中使用笔记。",
       "step1": "在你的 AI 工具中，使用公开 URL 添加 OpenWhispr MCP",
       "step2": "在上方创建具有所需权限的 API 密钥。",
       "step3": "将密钥粘贴为 Authorization 标头以连接。",
       "learnMore": "了解更多",
       "viewPlans": "查看套餐",
       "copyUrl": "复制 MCP URL",
-      "proRequired": "升级到付费计划，以将 OpenWhispr 连接到 Claude、ChatGPT 和 Cursor。",
+      "proRequired": "升级套餐以连接其他应用。",
       "copied": "已复制"
     },
     "cli": {

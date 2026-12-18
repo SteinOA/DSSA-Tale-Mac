@@ -502,7 +502,7 @@
         },
         "ai": {
           "title": "Fale com sua IA",
-          "description": "Use sua voz com o ChatGPT, o Claude e outras ferramentas de IA."
+          "description": "Dite nos seus aplicativos."
         },
         "upload": {
           "title": "Transcreva arquivos de áudio",
@@ -3477,14 +3477,14 @@
     },
     "mcp": {
       "title": "Leve suas notas para suas ferramentas de IA",
-      "description": "Converse, pesquise e trabalhe com suas notas no Claude, ChatGPT e Cursor.",
+      "description": "Use suas notas nos aplicativos conectados.",
       "step1": "Na sua ferramenta de IA, adicione OpenWhispr MCP usando a URL pública",
       "step2": "Crie uma chave de API acima com os escopos necessários.",
       "step3": "Cole a chave como cabeçalho Authorization para conectar.",
       "learnMore": "Saiba mais",
       "viewPlans": "Ver planos",
       "copyUrl": "Copiar URL do MCP",
-      "proRequired": "Atualize para um plano pago para conectar o OpenWhispr ao Claude, ChatGPT e Cursor.",
+      "proRequired": "Atualize seu plano para conectar outros aplicativos.",
       "copied": "Copiado"
     },
     "cli": {

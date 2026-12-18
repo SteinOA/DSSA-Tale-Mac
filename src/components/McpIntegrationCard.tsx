@@ -7,7 +7,6 @@ import { LogoTile } from "./ui/LogoTile";
 import { useToast } from "./ui/useToast";
 import logo from "../assets/logo.svg";
 import claudeIcon from "../assets/icons/providers/claude.svg";
-import openaiIcon from "../assets/icons/providers/openai.svg";
 import cursorIcon from "../assets/icons/providers/cursor.svg";
 
 const MCP_URL = "https://mcp.openwhispr.com/mcp";
@@ -41,7 +40,6 @@ export default function McpIntegrationCard({ isPaid, onUpgrade }: McpIntegration
         <Plus className="h-3 w-3 text-muted-foreground/40 shrink-0" />
         <div className="flex items-center gap-1">
           <LogoTile src={claudeIcon} alt="Claude" monochrome />
-          <LogoTile src={openaiIcon} alt="ChatGPT" monochrome />
           <LogoTile src={cursorIcon} alt="Cursor" monochrome />
         </div>
       </div>

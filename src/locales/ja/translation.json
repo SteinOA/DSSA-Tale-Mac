@@ -523,7 +523,7 @@
         },
         "ai": {
           "title": "AI と話す",
-          "description": "ChatGPT や Claude などの AI ツールを声で使えます。"
+          "description": "アプリで音声入力できます。"
         },
         "upload": {
           "title": "音声ファイルを文字起こし",
@@ -3477,14 +3477,14 @@
     },
     "mcp": {
       "title": "メモをAIツールに持ち込みましょう",
-      "description": "Claude、ChatGPT、Cursor内でメモを使ってチャット、検索、作業ができます。",
+      "description": "連携アプリでメモを検索して利用できます。",
       "step1": "AIツールで、公開URLを使用してOpenWhispr MCPを追加します",
       "step2": "上のセクションで必要なスコープを持つAPIキーを作成します。",
       "step3": "キーを Authorization ヘッダーとして貼り付けて接続します。",
       "learnMore": "詳細",
       "viewPlans": "プランを表示",
       "copyUrl": "MCP URLをコピー",
-      "proRequired": "OpenWhispr を Claude、ChatGPT、Cursor に接続するには、有料プランへのアップグレードが必要です。",
+      "proRequired": "他のアプリと連携するにはプランをアップグレードしてください。",
       "copied": "コピーしました"
     },
     "cli": {
