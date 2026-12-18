@@ -281,6 +281,18 @@ exports.default = async function (context) {
   wrapLinuxBinary(context);
   verifyMeetingAecHelper(context);
   verifyUnpackedBinaries(context);
+  if (context.electronPlatformName === "darwin") {
+    // Remove local build roots from diagnostic file names and configure flags
+    // in the staged binaries before signing. Keep Mach-O offsets unchanged.
+    for (const relative of ["bin/whisper-server-coreml-darwin-arm64", "app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"]) {
+      const file = path.join(resolveResourcesDir(context), relative);
+      if (!fs.existsSync(file)) continue;
+      const original = fs.readFileSync(file, "latin1");
+      const clean = original.replace(/\/Users\/[^\0\s]+?\/work\/(?=coreml-evaluation\/|ffmpeg-[0-9])/g,
+        root => "/build/".padEnd(root.length, "/"));
+      if (clean !== original) fs.writeFileSync(file, clean, "latin1");
+    }
+  }
   registerMacResourceBinariesForSigning(context);
   if (context.electronPlatformName === "darwin") {
     // Finder/iCloud may attach these to copied bundles. They invalidate signing;

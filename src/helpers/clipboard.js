@@ -1560,8 +1560,8 @@ class ClipboardManager {
     const detectedIsKonsole = signalsMatch("konsole");
 
     // Shift+Insert is the universal Linux paste shortcut — works in terminals and
-    // GUI apps, and (unlike Ctrl+V) is not intercepted by TUI agents like Codex,
-    // Claude Code, or OpenCode as "paste image". Use it whenever the target window
+    // GUI apps. Some terminals interpret Ctrl+V as image paste.
+    // Use Shift+Insert whenever the target window
     // can't be classified, or for Konsole which silently drops simulated Ctrl+Shift+V.
     // Electron apps (VS Code, Cursor) host TUI terminals too, so route them to
     // Shift+Insert on any desktop environment, even when their class is detected.
